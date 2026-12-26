@@ -1,0 +1,41 @@
+name: Import LazySave source project
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-source.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract original source archive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          mkdir -p /tmp/lazysave-import
+          unzip -o LazySave-src.zip -d /tmp/lazysave-import
+          test -d /tmp/lazysave-import/LazySave
+          cp -a /tmp/lazysave-import/LazySave/. .
+          chmod +x gradlew
+
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original LazySave Gradle project"
+            git push
+          fi
+
+      - name: Build with Gradle
+        run: ./gradlew --no-daemon build
