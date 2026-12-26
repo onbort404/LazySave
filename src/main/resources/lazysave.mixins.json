@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "pl.lazysave.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChunkMapMixin", "LevelChunkMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

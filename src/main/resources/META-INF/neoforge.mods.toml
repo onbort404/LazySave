@@ -1,23 +1,17 @@
 modLoader="javafml"
-loaderVersion="${loader_version_range}"
-license="${mod_license}"
+loaderVersion="[4,)"
+license="NMLFF"
 
 [[mods]]
-modId="${mod_id}"
-version="${mod_version}"
-displayName="${mod_name}"
-description='''${mod_description}'''
+modId="lazysave"
+version="0.1.0"
+displayName="LazySave"
+description="Does not write untouched, never-visited chunks to disk. They are generated again from the seed."
 
-[[dependencies.${mod_id}]]
+[[mixins]]
+config="lazysave.mixins.json"
+
+[[dependencies.lazysave]]
 modId="neoforge"
 type="required"
-versionRange="${neo_version_range}"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies.${mod_id}]]
-modId="minecraft"
-type="required"
-versionRange="${minecraft_version_range}"
-ordering="NONE"
-side="BOTH"
+versionRange="[21.1,)"
