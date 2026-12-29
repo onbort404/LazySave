@@ -36,3 +36,11 @@ jobs:
       - name: Build with the project's Gradle wrapper
         working-directory: source/LazySave
         run: ./gradlew --no-daemon build
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: LazySave-jar
+          path: source/LazySave/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
