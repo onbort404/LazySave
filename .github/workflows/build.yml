@@ -1,27 +1,38 @@
-name: Build
+name: Build LazySave
 
 on:
   push:
+    paths:
+      - "LazySave-src.zip"
+      - ".github/workflows/build.yml"
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "21"
+          cache: gradle
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.8'
+      - name: Extract original LazySave source
+        run: |
+          mkdir -p source
+          unzip -q LazySave-src.zip -d source
+          test -f source/LazySave/gradlew
+          test -f source/LazySave/build.gradle
+          chmod +x source/LazySave/gradlew
 
-      - name: Build
-        run: gradle build
+      - name: Build with the project's Gradle wrapper
+        working-directory: source/LazySave
+        run: ./gradlew --no-daemon build
